@@ -1,0 +1,72 @@
+extends layout
+
+block content
+
+  h1 Student Management System
+
+  a.btn.btn-add(href='/add') Add Student
+
+  table
+
+    tr
+      th ID
+      th Name
+      th Course
+      th Marks
+      th Actions
+
+    each student in students
+
+      tr
+        td= student.id
+        td= student.name
+        td= student.course
+        td= student.marks
+
+        td
+
+          a.btn.btn-edit(href=`/edit/${student.id}`) Edit
+
+          form(action=`/delete/${student.id}?_method=DELETE`, method='POST')
+
+            button.btn.btn-delete(type='submit') Delete
+
+//- extends layout
+
+//- block content
+
+//-   h1 Student List
+
+//-   a(href='/add') Add Student
+
+//-   br
+//-   br
+
+//-   table
+
+//-     tr
+//-       th ID
+//-       th Name
+//-       th Course
+//-       th Marks
+//-       th Actions
+
+//-     each student in students
+
+//-       tr
+//-         td= student.id
+//-         td= student.name
+//-         td= student.course
+//-         td= student.marks
+
+//-         td
+
+//-           a(href=`/edit/${student.id}`) Edit
+
+//-           form(
+//-             action=`/delete/${student.id}?_method=DELETE`,
+//-             method='POST',
+//-             style='display:inline'
+//-           )
+
+//-             button(type='submit') Delete
